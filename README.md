@@ -21,6 +21,13 @@ go install github.com/katbyte/embyfin-mcp@latest
 
 A Docker image is published at `ghcr.io/katbyte/embyfin-mcp`. Tested against Emby 4.10 and Jellyfin 12.2.
 
+Every release is signed with cosign and carries a record of how it was built. To check a download, or the image:
+
+```bash
+gh attestation verify embyfin-mcp_*_linux_amd64.tar.gz --repo katbyte/embyfin-mcp
+gh attestation verify oci://ghcr.io/katbyte/embyfin-mcp:latest --repo katbyte/embyfin-mcp
+```
+
 ## Quick start
 
 Make an API key in the server's dashboard, then put three settings in `~/.embyfin-mcp`:
